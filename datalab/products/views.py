@@ -157,3 +157,8 @@ def product_list(request):
             qs = qs.filter(name__icontains=name)
 
     return render(request,"products/product_list.html",{"qs":qs,"form":form})
+
+
+def download(request):
+    path = os.path.join(settings.MEDIA_ROOT, "uploads", "Upload Template.xlsx")
+    return FileResponse(open(path, "rb"), as_attachment=True, filename="Upload Template.xlsx")
